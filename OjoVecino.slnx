@@ -1,0 +1,12 @@
+﻿<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OjoVecino.Domain/OjoVecino.Domain.csproj" />
+    <Project Path="src/OjoVecino.Application/OjoVecino.Application.csproj" />
+    <Project Path="src/OjoVecino.Infrastructure/OjoVecino.Infrastructure.csproj" />
+    <Project Path="src/OjoVecino.API/OjoVecino.API.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OjoVecino.UnitTests/OjoVecino.UnitTests.csproj" />
+    <Project Path="tests/OjoVecino.IntegrationTests/OjoVecino.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\OjoVecino.Application\OjoVecino.Application.csproj" />
+    <ProjectReference Include="..\OjoVecino.Domain\OjoVecino.Domain.csproj" />
+  </ItemGroup>
+</Project>
