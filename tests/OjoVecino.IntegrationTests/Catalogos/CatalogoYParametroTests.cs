@@ -41,7 +41,7 @@ public sealed class CatalogoYParametroTests
         Assert.NotNull(catalogos);
         Assert.Contains(catalogos!.Estados, x => x.Nombre == "Pendiente");
         Assert.Contains(catalogos.Prioridades, x => x.Nombre == "Normal");
-        Assert.Contains(catalogos.TiposComentario, x => x.Nombre == "Ciudadano");
+        Assert.Contains(catalogos.TiposComentario, x => x.Nombre == "General");
 
         var crearReq = new HttpRequestMessage(HttpMethod.Post, "/api/v1/admin/categorias");
         crearReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", loginAdmin.AccessToken);
