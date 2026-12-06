@@ -1,0 +1,39 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.log
+
+## Build outputs
+artifacts/
+publish/
+
+## IDE
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Local secrets / env
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+
+## Local file storage (dev)
+storage/
+wwwroot/evidencias/
+
+## Leftover template folder (locked by VS)
+OjoVecinoAPI/
