@@ -71,7 +71,8 @@ public sealed class AuthTests
         logoutRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", login2Body!.AccessToken);
         logoutRequest.Content = JsonContent.Create(new LogoutRequest(login2Body.RefreshToken));
         var logout = await client.SendAsync(logoutRequest);
-        Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
+        var logoutBody = await logout.Content.ReadAsStringAsync();
+        Assert.True(logout.StatusCode == HttpStatusCode.NoContent, $"Logout fallo: {(int)logout.StatusCode} {logoutBody} TOKEN={login2Body.AccessToken}");
 
         var refreshTrasLogout = await client.PostAsJsonAsync("/api/v1/auth/refresh", new RefreshTokenRequest(login2Body.RefreshToken));
         Assert.Equal(HttpStatusCode.Unauthorized, refreshTrasLogout.StatusCode);
@@ -153,16 +154,20 @@ public sealed class AuthTests
     private static async Task<AuthResponseConUsuario> LoginAsync(HttpClient client, string email, string password)
     {
         var response = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, password));
-        response.EnsureSuccessStatusCode();
-        var body = (await response.Content.ReadFromJsonAsync<AuthResponse>())!;
+        var loginBodyText = await response.Content.ReadAsStringAsync();
+        Assert.True(response.IsSuccessStatusCode, $"Login fallo: {(int)response.StatusCode} {loginBodyText}");
+        var body = await response.Content.ReadFromJsonAsync<AuthResponse>();
+        Assert.NotNull(body);
 
         using var meRequest = new HttpRequestMessage(HttpMethod.Get, "/api/v1/usuarios/me");
-        meRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", body.AccessToken);
+        meRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", body!.AccessToken);
         var me = await client.SendAsync(meRequest);
-        me.EnsureSuccessStatusCode();
-        var meBody = (await me.Content.ReadFromJsonAsync<UsuarioMeResponse>())!;
+        var meBodyText = await me.Content.ReadAsStringAsync();
+        Assert.True(me.IsSuccessStatusCode, $"ME fallo: {(int)me.StatusCode} {meBodyText} TOKEN={body.AccessToken}");
+        var meBody = await me.Content.ReadFromJsonAsync<UsuarioMeResponse>();
+        Assert.NotNull(meBody);
 
-        return new AuthResponseConUsuario(meBody.IdUsuario, body.AccessToken, body.RefreshToken);
+        return new AuthResponseConUsuario(meBody!.IdUsuario, body.AccessToken, body.RefreshToken);
     }
 
     private async Task PromoverAAdminAsync(int idUsuario)

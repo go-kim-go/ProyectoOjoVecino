@@ -144,12 +144,19 @@ builder.Services
 
         options.Events = new JwtBearerEvents
         {
-            OnChallenge = async context =>
+                        OnChallenge = async context =>
             {
                 context.HandleResponse();
                 if (context.Response.HasStarted)
                 {
                     return;
+                }
+
+                var detail = "Se requiere autenticación válida para acceder a este recurso.";
+                if (context.HttpContext.RequestServices.GetRequiredService<IHostEnvironment>().IsDevelopment()
+                    && context.AuthenticateFailure is not null)
+                {
+                    detail = context.AuthenticateFailure.Message;
                 }
 
                 context.Response.StatusCode = StatusCodes.Status401Unauthorized;
@@ -158,7 +165,7 @@ builder.Services
                 {
                     Status = StatusCodes.Status401Unauthorized,
                     Title = "No autenticado.",
-                    Detail = "Se requiere autenticación válida para acceder a este recurso.",
+                    Detail = detail,
                     Type = "https://httpstatuses.io/401",
                     Instance = context.Request.Path
                 };
