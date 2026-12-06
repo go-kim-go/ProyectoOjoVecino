@@ -339,7 +339,24 @@ app.UseAuthorization();
 
 app.MapHealthChecks("/health", new HealthCheckOptions
 {
-    AllowCachingResponses = false
+    AllowCachingResponses = false,
+    ResponseWriter = async (context, report) =>
+    {
+        context.Response.ContentType = "application/json";
+        var payload = new
+        {
+            status = report.Status.ToString(),
+            checks = report.Entries.Select(entry => new
+            {
+                name = entry.Key,
+                status = entry.Value.Status.ToString(),
+                description = entry.Value.Description,
+                error = entry.Value.Exception?.Message
+            })
+        };
+
+        await context.Response.WriteAsJsonAsync(payload);
+    }
 }).DisableRateLimiting();
 
 app.MapControllers();

@@ -34,15 +34,23 @@ public sealed class SmokeTests : IAsyncLifetime
     [Fact]
     public async Task HealthReturnsOk()
     {
-        var response = await _client.GetAsync("/health");
+        HttpResponseMessage response = null!;
+        string body = string.Empty;
 
-        if (response.StatusCode == HttpStatusCode.ServiceUnavailable)
+        for (var attempt = 0; attempt < 5; attempt++)
         {
-            await Task.Delay(TimeSpan.FromSeconds(2));
             response = await _client.GetAsync("/health");
+            body = await response.Content.ReadAsStringAsync();
+
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                break;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(2));
         }
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.StatusCode == HttpStatusCode.OK, $"Health={(int)response.StatusCode}. Body={body}");
     }
 
     [Fact]
