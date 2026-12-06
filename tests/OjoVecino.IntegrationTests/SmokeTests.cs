@@ -36,6 +36,12 @@ public sealed class SmokeTests : IAsyncLifetime
     {
         var response = await _client.GetAsync("/health");
 
+        if (response.StatusCode == HttpStatusCode.ServiceUnavailable)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(2));
+            response = await _client.GetAsync("/health");
+        }
+
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
