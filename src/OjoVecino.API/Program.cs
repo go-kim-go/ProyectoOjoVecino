@@ -69,15 +69,15 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
             .ToDictionary(
                 entry => ToCamelCase(entry.Key),
                 entry => entry.Value!.Errors
-                    .Select(error => string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Valor inválido." : error.ErrorMessage)
+                    .Select(error => string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Valor invÃƒÂ¡lido." : error.ErrorMessage)
                     .Distinct()
                     .ToArray());
 
         var problem = new ValidationProblemDetails(errors)
         {
             Status = StatusCodes.Status400BadRequest,
-            Title = "Error de validación.",
-            Detail = "Uno o más campos no cumplen las reglas de validación.",
+            Title = "Error de validaciÃƒÂ³n.",
+            Detail = "Uno o mÃƒÂ¡s campos no cumplen las reglas de validaciÃƒÂ³n.",
             Type = "https://httpstatuses.io/400",
             Instance = context.HttpContext.Request.Path
         };
@@ -114,11 +114,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-var jwtSection = builder.Configuration.GetSection("Jwt");
-var jwtKey = jwtSection["Key"] ?? string.Empty;
-var jwtIssuer = jwtSection["Issuer"] ?? "OjoVecino";
-var jwtAudience = jwtSection["Audience"] ?? "OjoVecino.Clientes";
-var clockSkewSeconds = int.TryParse(jwtSection["ClockSkewSeconds"], out var skew) ? skew : 30;
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -127,6 +122,12 @@ builder.Services
 #pragma warning disable CA5404 // UseSecurityTokenValidators is needed for compatibility with JwtSecurityTokenHandler-issued tokens.
         options.UseSecurityTokenValidators = true;
 #pragma warning restore CA5404
+        var jwtSection = builder.Configuration.GetSection("Jwt");
+        var jwtKey = jwtSection["Key"] ?? string.Empty;
+        var jwtIssuer = jwtSection["Issuer"] ?? "OjoVecino";
+        var jwtAudience = jwtSection["Audience"] ?? "OjoVecino.Clientes";
+        var clockSkewSeconds = int.TryParse(jwtSection["ClockSkewSeconds"], out var skew) ? skew : 30;
+
         options.MapInboundClaims = false;
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -152,7 +153,7 @@ builder.Services
                     return;
                 }
 
-                var detail = "Se requiere autenticación válida para acceder a este recurso.";
+                var detail = "Se requiere autenticaciÃƒÂ³n vÃƒÂ¡lida para acceder a este recurso.";
                 if (context.HttpContext.RequestServices.GetRequiredService<IHostEnvironment>().IsDevelopment()
                     && context.AuthenticateFailure is not null)
                 {
@@ -181,7 +182,7 @@ builder.Services
                 {
                     Status = StatusCodes.Status403Forbidden,
                     Title = "No autorizado.",
-                    Detail = "No tiene permisos para realizar esta acción.",
+                    Detail = "No tiene permisos para realizar esta acciÃƒÂ³n.",
                     Type = "https://httpstatuses.io/403",
                     Instance = context.Request.Path
                 };
@@ -216,7 +217,7 @@ builder.Services.AddRateLimiter(options =>
         {
             Status = StatusCodes.Status429TooManyRequests,
             Title = "Demasiadas solicitudes.",
-            Detail = "Se excedió el límite de solicitudes. Intente más tarde.",
+            Detail = "Se excediÃƒÂ³ el lÃƒÂ­mite de solicitudes. Intente mÃƒÂ¡s tarde.",
             Type = "https://httpstatuses.io/429",
             Instance = context.HttpContext.Request.Path
         };
@@ -306,7 +307,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "Ojo Vecino API",
         Version = "v1",
-        Description = "API REST para gestión y seguimiento de incidencias comunitarias."
+        Description = "API REST para gestiÃƒÂ³n y seguimiento de incidencias comunitarias."
     });
 
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
