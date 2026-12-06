@@ -133,7 +133,9 @@ builder.Services
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtKey)),
             ValidateLifetime = true,
-            ClockSkew = TimeSpan.FromSeconds(clockSkewSeconds)
+            ClockSkew = TimeSpan.FromSeconds(clockSkewSeconds),
+            NameClaimType = System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub,
+            RoleClaimType = "role"
         };
 
         options.Events = new JwtBearerEvents

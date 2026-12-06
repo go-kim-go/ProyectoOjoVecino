@@ -1,7 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OjoVecino.Application.Auth;
+using OjoVecino.Application.Common.Interfaces;
+using OjoVecino.Application.Usuarios;
 using OjoVecino.Infrastructure.Persistence;
+using OjoVecino.Infrastructure.Security;
+using OjoVecino.Infrastructure.Services;
 
 namespace OjoVecino.Infrastructure;
 
@@ -17,6 +22,13 @@ public static class DependencyInjection
 
         services.AddHealthChecks()
             .AddDbContextCheck<OjoVecinoDbContext>("database");
+
+        services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+        services.AddSingleton<IJwtTokenService, JwtTokenService>();
+        services.AddSingleton<IRefreshTokenService, RefreshTokenService>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddHostedService<AdminSeeder>();
 
         return services;
     }
