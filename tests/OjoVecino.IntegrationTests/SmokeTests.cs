@@ -1,14 +1,34 @@
 using System.Net;
+using OjoVecino.IntegrationTests.Infrastructure;
 
 namespace OjoVecino.IntegrationTests;
 
-public sealed class SmokeTests : IClassFixture<ApiFactory>
+[Collection(DatabaseCollection.Name)]
+#pragma warning disable CA1001 // Disposed in DisposeAsync
+public sealed class SmokeTests : IAsyncLifetime
+#pragma warning restore CA1001
 {
-    private readonly HttpClient _client;
+    private readonly SqlServerFixture _fixture;
+    private ApiFactory _factory = default!;
+    private HttpClient _client = default!;
 
-    public SmokeTests(ApiFactory factory)
+    public SmokeTests(SqlServerFixture fixture)
     {
-        _client = factory.CreateClient();
+        _fixture = fixture;
+    }
+
+    public Task InitializeAsync()
+    {
+        _factory = new ApiFactory(_fixture.ConnectionString);
+        _client = _factory.CreateClient();
+        return Task.CompletedTask;
+    }
+
+    public Task DisposeAsync()
+    {
+        _client.Dispose();
+        _factory.Dispose();
+        return Task.CompletedTask;
     }
 
     [Fact]

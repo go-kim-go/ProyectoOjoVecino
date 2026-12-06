@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using OjoVecino.API.Infrastructure;
 using OjoVecino.Application.Common;
+using OjoVecino.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -91,7 +92,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
     };
 });
 
-builder.Services.AddHealthChecks();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddCors(options =>
 {

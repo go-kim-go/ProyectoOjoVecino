@@ -3,4 +3,9 @@
     <ProjectReference Include="..\OjoVecino.Application\OjoVecino.Application.csproj" />
     <ProjectReference Include="..\OjoVecino.Domain\OjoVecino.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="10.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.5" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.13" />
+  </ItemGroup>
 </Project>
