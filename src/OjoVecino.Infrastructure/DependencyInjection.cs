@@ -23,11 +23,17 @@ public static class DependencyInjection
         services.AddHealthChecks()
             .AddDbContextCheck<OjoVecinoDbContext>("database");
 
+        services.AddMemoryCache();
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
         services.AddSingleton<IRefreshTokenService, RefreshTokenService>();
+        services.AddSingleton<IParametroSistemaProvider, ParametroSistemaProvider>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUsuarioService, UsuarioService>();
+        services.AddScoped<ICatalogoService, CatalogoService>();
+        services.AddScoped<ICategoriaService, CategoriaService>();
+        services.AddScoped<IParametroSistemaService, ParametroSistemaService>();
+        services.AddHostedService<ParametroSistemaStartupValidator>();
         services.AddHostedService<AdminSeeder>();
 
         return services;
