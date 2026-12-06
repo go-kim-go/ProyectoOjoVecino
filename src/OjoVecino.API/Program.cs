@@ -124,6 +124,10 @@ builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+#pragma warning disable CA5404 // UseSecurityTokenValidators is needed for compatibility with JwtSecurityTokenHandler-issued tokens.
+        options.UseSecurityTokenValidators = true;
+#pragma warning restore CA5404
+        options.MapInboundClaims = false;
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
@@ -135,7 +139,7 @@ builder.Services
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromSeconds(clockSkewSeconds),
             NameClaimType = System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub,
-            RoleClaimType = "role"
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role
         };
 
         options.Events = new JwtBearerEvents

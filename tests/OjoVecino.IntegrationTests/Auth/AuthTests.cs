@@ -150,7 +150,7 @@ public sealed class AuthTests
         return (await response.Content.ReadFromJsonAsync<RegistroResponse>())!;
     }
 
-    private async Task<AuthResponseConUsuario> LoginAsync(HttpClient client, string email, string password)
+    private static async Task<AuthResponseConUsuario> LoginAsync(HttpClient client, string email, string password)
     {
         var response = await client.PostAsJsonAsync("/api/v1/auth/login", new LoginRequest(email, password));
         response.EnsureSuccessStatusCode();
