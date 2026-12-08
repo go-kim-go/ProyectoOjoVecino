@@ -6,6 +6,7 @@ using OjoVecino.Application.Common.Interfaces;
 using OjoVecino.Application.PuntosInteres;
 using OjoVecino.Application.Incidencias;
 using OjoVecino.Application.Votos;
+using OjoVecino.Application.Comentarios;
 using OjoVecino.Application.Usuarios;
 using OjoVecino.Infrastructure.Persistence;
 using OjoVecino.Infrastructure.Security;
@@ -39,6 +40,9 @@ public static class DependencyInjection
         services.AddScoped<IPuntoInteresService, PuntoInteresService>();
         services.AddScoped<IIncidenciaService, IncidenciaService>();
         services.AddScoped<IVotoService, VotoService>();
+        services.AddSingleton<LocalFileStorageService>();
+        services.AddSingleton<IFileStorageService>(sp => sp.GetRequiredService<LocalFileStorageService>());
+        services.AddScoped<IComentarioService, ComentarioService>();
         services.AddHostedService<ParametroSistemaStartupValidator>();
         services.AddHostedService<AdminSeeder>();
 

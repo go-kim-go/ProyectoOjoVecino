@@ -11,8 +11,19 @@ using Microsoft.OpenApi;
 using OjoVecino.API.Infrastructure;
 using OjoVecino.Application.Common;
 using OjoVecino.Infrastructure;
+using OjoVecino.Infrastructure.Services;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 52_428_800; // 50 MB; validación real por archivo en servicio
+});
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 52_428_800;
+});
 
 builder.Services.AddControllers(options =>
     {
@@ -336,6 +347,19 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+var storage = app.Services.GetRequiredService<LocalFileStorageService>();
+Directory.CreateDirectory(storage.RootPath);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(storage.RootPath),
+    RequestPath = storage.PublicBaseUrl,
+    OnPrepareResponse = ctx =>
+    {
+        ctx.Context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        ctx.Context.Response.Headers["Cache-Control"] = "public,max-age=86400";
+    }
+});
 
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {
