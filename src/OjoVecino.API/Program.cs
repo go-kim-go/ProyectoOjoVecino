@@ -347,6 +347,12 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    await next();
+});
 
 var storage = app.Services.GetRequiredService<LocalFileStorageService>();
 Directory.CreateDirectory(storage.RootPath);
