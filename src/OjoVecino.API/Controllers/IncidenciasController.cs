@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OjoVecino.Application.Common;
 using OjoVecino.Application.Incidencias;
+using OjoVecino.Application.Votos;
 
 namespace OjoVecino.API.Controllers;
 
@@ -12,10 +13,12 @@ namespace OjoVecino.API.Controllers;
 public sealed class IncidenciasController : ControllerBase
 {
     private readonly IIncidenciaService _service;
+    private readonly IVotoService _votoService;
 
-    public IncidenciasController(IIncidenciaService service)
+    public IncidenciasController(IIncidenciaService service, IVotoService votoService)
     {
         _service = service;
+        _votoService = votoService;
     }
 
     [HttpGet("mias")]
@@ -62,6 +65,24 @@ public sealed class IncidenciasController : ControllerBase
         var actual = ObtenerUsuarioActualOpcional() ?? throw new InvalidOperationException("Usuario no autenticado.");
         var result = await _service.CambiarEstadoAsync(id, actual, request, cancellationToken);
         return Ok(result);
+    }
+
+    [HttpPut("{id:int}/voto")]
+    [Authorize(Roles = "Ciudadano")]
+    [ProducesResponseType(typeof(VotoResponse), StatusCodes.Status200OK)]
+    public async Task<ActionResult<VotoResponse>> Votar([FromRoute] int id, [FromBody] VotarRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _votoService.VotarAsync(id, ObtenerIdUsuarioActualObligatorio(), request.EsAFavor, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpDelete("{id:int}/voto")]
+    [Authorize(Roles = "Ciudadano")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> RetirarVoto([FromRoute] int id, CancellationToken cancellationToken)
+    {
+        await _votoService.RetirarVotoAsync(id, ObtenerIdUsuarioActualObligatorio(), cancellationToken);
+        return NoContent();
     }
 
     private int ObtenerIdUsuarioActualObligatorio()

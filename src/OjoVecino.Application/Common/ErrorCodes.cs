@@ -1,4 +1,4 @@
-﻿namespace OjoVecino.Application.Common;
+namespace OjoVecino.Application.Common;
 
 public static class ErrorCodes
 {
@@ -8,6 +8,7 @@ public static class ErrorCodes
     public const string NoAutorizado = "NO_AUTORIZADO";
     public const string NoEncontrado = "NO_ENCONTRADO";
     public const string Conflicto = "CONFLICTO";
+    public const string AutorNoPuedeVotar = "AUTOR_NO_PUEDE_VOTAR";
     public const string ConflictoEstado = "CONFLICTO_ESTADO";
     public const string ConflictoConcurrencia = "CONFLICTO_CONCURRENCIA";
     public const string TransicionInvalida = "TRANSICION_INVALIDA";
