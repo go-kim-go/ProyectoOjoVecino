@@ -1,4 +1,4 @@
-﻿namespace OjoVecino.Application.Categorias;
+namespace OjoVecino.Application.Categorias;
 
 public sealed record CategoriaResponse(int IdCategoria, string Nombre, bool Activo);
 public sealed record CrearCategoriaRequest(string Nombre);
