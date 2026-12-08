@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,10 +12,12 @@ namespace OjoVecino.API.Controllers;
 public sealed class PuntosInteresController : ControllerBase
 {
     private readonly IPuntoInteresService _service;
+    private readonly OjoVecino.Application.Incidencias.IIncidenciaService _incidenciaService;
 
-    public PuntosInteresController(IPuntoInteresService service)
+    public PuntosInteresController(IPuntoInteresService service, OjoVecino.Application.Incidencias.IIncidenciaService incidenciaService)
     {
         _service = service;
+        _incidenciaService = incidenciaService;
     }
 
     [HttpPost("buscar")]
@@ -60,6 +62,31 @@ public sealed class PuntosInteresController : ControllerBase
     public async Task<ActionResult<PuntoInteresDetalleResponse>> Actualizar([FromRoute] int id, [FromBody] ActualizarPuntoInteresRequest request, CancellationToken cancellationToken)
     {
         var result = await _service.ActualizarAsync(id, ObtenerIdUsuarioActual(), request, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:int}/incidencias")]
+    [Authorize(Roles = "Ciudadano")]
+    [ProducesResponseType(typeof(OjoVecino.Application.Incidencias.IncidenciaDetalleResponse), StatusCodes.Status201Created)]
+    public async Task<ActionResult<OjoVecino.Application.Incidencias.IncidenciaDetalleResponse>> CrearIncidencia([FromRoute] int id, [FromBody] OjoVecino.Application.Incidencias.CrearIncidenciaRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _incidenciaService.CrearEnPuntoAsync(id, ObtenerIdUsuarioActual(), request, cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, result);
+    }
+
+    [HttpGet("{id:int}/incidencias")]
+    [AllowAnonymous]
+    [ProducesResponseType(typeof(PaginacionResponse<OjoVecino.Application.Incidencias.IncidenciaListaItemResponse>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<PaginacionResponse<OjoVecino.Application.Incidencias.IncidenciaListaItemResponse>>> ListarIncidencias(
+        [FromRoute] int id,
+        [FromQuery] byte? idEstado,
+        [FromQuery] byte? idPrioridad,
+        [FromQuery] string? orden,
+        [FromQuery] int pagina = 1,
+        [FromQuery] int tamanoPagina = 20,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _incidenciaService.ListarPorPuntoAsync(id, new OjoVecino.Application.Incidencias.IncidenciasPuntoQuery(idEstado, idPrioridad, orden, pagina, tamanoPagina), cancellationToken);
         return Ok(result);
     }
 

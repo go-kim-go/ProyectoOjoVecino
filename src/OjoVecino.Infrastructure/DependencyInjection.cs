@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using OjoVecino.Application.Auth;
 using OjoVecino.Application.Common.Interfaces;
 using OjoVecino.Application.PuntosInteres;
+using OjoVecino.Application.Incidencias;
 using OjoVecino.Application.Usuarios;
 using OjoVecino.Infrastructure.Persistence;
 using OjoVecino.Infrastructure.Security;
@@ -35,6 +36,7 @@ public static class DependencyInjection
         services.AddScoped<ICategoriaService, CategoriaService>();
         services.AddScoped<IParametroSistemaService, ParametroSistemaService>();
         services.AddScoped<IPuntoInteresService, PuntoInteresService>();
+        services.AddScoped<IIncidenciaService, IncidenciaService>();
         services.AddHostedService<ParametroSistemaStartupValidator>();
         services.AddHostedService<AdminSeeder>();
 
