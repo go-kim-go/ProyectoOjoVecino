@@ -43,6 +43,8 @@ public static class DependencyInjection
         services.AddSingleton<LocalFileStorageService>();
         services.AddSingleton<IFileStorageService>(sp => sp.GetRequiredService<LocalFileStorageService>());
         services.AddScoped<IComentarioService, ComentarioService>();
+        services.AddScoped<IRemocionIncidenciasService, RemocionIncidenciasService>();
+        services.AddHostedService<RemocionIncidenciasWorker>();
         services.AddHostedService<ParametroSistemaStartupValidator>();
         services.AddHostedService<AdminSeeder>();
 
