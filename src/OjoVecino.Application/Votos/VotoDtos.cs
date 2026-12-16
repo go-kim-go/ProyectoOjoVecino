@@ -1,4 +1,4 @@
-﻿namespace OjoVecino.Application.Votos;
+namespace OjoVecino.Application.Votos;
 
 public sealed record VotarRequest(bool EsAFavor);
 
