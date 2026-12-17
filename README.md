@@ -24,6 +24,16 @@ OjoVecino/
    ├─ OjoVecino.UnitTests/
    └─ OjoVecino.IntegrationTests/
 ```
+## Responsabilidad de los módulos
+
+La solución utiliza una arquitectura por capas para separar las responsabilidades:
+
+- **OjoVecino.Domain:** contiene las entidades, enumeraciones, objetos de valor y reglas principales del dominio.
+- **OjoVecino.Application:** define los contratos, DTOs, validadores y códigos de error utilizados por los casos de uso.
+- **OjoVecino.Infrastructure:** implementa el acceso a datos mediante Entity Framework Core, los servicios externos, el almacenamiento de evidencias y los procesos en segundo plano.
+- **OjoVecino.API:** expone los endpoints REST, administra la autenticación JWT, el middleware y la configuración de la aplicación.
+
+Las dependencias siguen una dirección controlada: API → Application e Infrastructure; Infrastructure → Application y Domain; Application → Domain. Domain permanece independiente de las capas externas.
 
 ## 1) Levantar SQL Server (Docker)
 
