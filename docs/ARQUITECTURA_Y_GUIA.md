@@ -105,6 +105,10 @@ Dependencias (dirección):
 - **Decisión**: Testcontainers + SQL Server real + ejecución del DDL real; `WebApplicationFactory` para pruebas HTTP.
 - **Por qué**: valida comportamiento real (constraints, vistas, tipos `geography`, concurrencia SQL) mejor que mocks.
 
+- ### 3.15 Visibilidad de incidencias
+
+Las incidencias asociadas a un punto de interés se incluyen en las consultas públicas para que los ciudadanos puedan consultar la información y dar seguimiento a los problemas reportados.
+
 ## 4. Guía breve para implementar una app web + base de datos
 
 ### 4.1 Backend (este repo)
