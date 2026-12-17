@@ -105,6 +105,17 @@ Dependencias (dirección):
 - **Decisión**: Testcontainers + SQL Server real + ejecución del DDL real; `WebApplicationFactory` para pruebas HTTP.
 - **Por qué**: valida comportamiento real (constraints, vistas, tipos `geography`, concurrencia SQL) mejor que mocks.
 
+### 3.15 Transiciones de estado de incidencias
+
+La gestión de incidencias contempla los estados `Pendiente`, `EnProceso`, `Resuelta` y `Removida`. Las transiciones permitidas son:
+
+- `Pendiente` → `EnProceso`: el autor inicia la atención de la incidencia.
+- `Pendiente` → `Resuelta`: requiere un comentario de validación con al menos una evidencia.
+- `EnProceso` → `Resuelta`: requiere igualmente un comentario con evidencia.
+- `Resuelta` → `EnProceso`: permite reabrir la incidencia cuando sea necesario.
+
+El estado `Removida` solo puede ser asignado por el proceso automático del sistema y es definitivo. No se permiten otras transiciones ni cambios hacia el mismo estado actual.
+
 ## 4. Guía breve para implementar una app web + base de datos
 
 ### 4.1 Backend (este repo)
